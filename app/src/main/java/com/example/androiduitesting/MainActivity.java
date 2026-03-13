@@ -1,8 +1,15 @@
+/**
+ * Lab 7
+ * Name: Saad Yousaf
+ * Student ID: 27100472
+ */
+
 package com.example.androiduitesting;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -41,6 +48,13 @@ public class MainActivity extends AppCompatActivity {
 
         cityList.setAdapter(cityAdapter);
 
+        cityList.setOnItemClickListener((parent, view, position, id) -> {
+            String cityName = (String) parent.getItemAtPosition(position);
+            Intent intent = new Intent(MainActivity.this, ShowActivity.class);
+            intent.putExtra(ShowActivity.EXTRA_CITY_NAME, cityName);
+            startActivity(intent);
+        });
+
         final Button addButton = findViewById(R.id.button_add);
         addButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -51,7 +65,13 @@ public class MainActivity extends AppCompatActivity {
         final Button confirmButton = findViewById(R.id.button_confirm);
         confirmButton.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                String cityName = newName.getText().toString();
+                String cityName = newName.getText().toString().trim();
+
+                // Edge case I added after testing myself: do not allow blank city names
+                if (cityName.isEmpty()) {
+                    return;
+                }
+
                 cityAdapter.add(cityName);
                 newName.getText().clear();
                 nameField.setVisibility(View.INVISIBLE);
